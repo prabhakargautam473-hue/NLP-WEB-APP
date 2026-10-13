@@ -1,0 +1,239 @@
+{
+    "prabhakargautam473@gmail.com": [
+        {
+            "model": "ner",
+            "input": "india and america are very beatiful place and i honest",
+            "summary": "india (LOC), america (LOC)",
+            "label": null,
+            "raw_result": [
+                {
+                    "end": 5,
+                    "score": 0.99833196,
+                    "start": 0,
+                    "word": "india",
+                    "entity_group": "LOC",
+                    "entity": null
+                },
+                {
+                    "end": 17,
+                    "score": 0.99838245,
+                    "start": 10,
+                    "word": "america",
+                    "entity_group": "LOC",
+                    "entity": null
+                }
+            ],
+            "timestamp": "2026-10-03 23:34:46"
+        },
+        {
+            "model": "sentiment",
+            "input": "hii buddy today i am fellin really tired yaar ",
+            "summary": "negative (74.1%)",
+            "label": "negative",
+            "raw_result": [
+                {
+                    "label": "negative",
+                    "score": 0.7408539652824402
+                },
+                {
+                    "label": "neutral",
+                    "score": 0.22810640931129456
+                },
+                {
+                    "label": "positive",
+                    "score": 0.03103957138955593
+                }
+            ],
+            "timestamp": "2026-10-03 23:35:13"
+        },
+        {
+            "model": "abuse",
+            "input": "bsdk teri bund faad deni hai mene",
+            "summary": "toxic (40.7%)",
+            "label": "toxic",
+            "raw_result": [
+                {
+                    "label": "toxic",
+                    "score": 0.4070441424846649
+                },
+                {
+                    "label": "obscene",
+                    "score": 0.034377191215753555
+                },
+                {
+                    "label": "insult",
+                    "score": 0.015782583504915237
+                },
+                {
+                    "label": "identity_hate",
+                    "score": 0.007075892295688391
+                },
+                {
+                    "label": "threat",
+                    "score": 0.0015621819766238332
+                }
+            ],
+            "timestamp": "2026-10-03 23:35:41"
+        }
+    ],
+    "ankita@gmail.com": [
+        {
+            "model": "ner",
+            "input": "Amazon is opening a new warehouse in Pune, said Jeff Bezos.",
+            "summary": "amazon (ORG), pune (LOC), jeff bezos (PER)",
+            "label": null,
+            "raw_result": [
+                {
+                    "end": 6,
+                    "score": 0.99535406,
+                    "start": 0,
+                    "word": "amazon",
+                    "entity_group": "ORG",
+                    "entity": null
+                },
+                {
+                    "end": 41,
+                    "score": 0.9960777,
+                    "start": 37,
+                    "word": "pune",
+                    "entity_group": "LOC",
+                    "entity": null
+                },
+                {
+                    "end": 58,
+                    "score": 0.99834794,
+                    "start": 48,
+                    "word": "jeff bezos",
+                    "entity_group": "PER",
+                    "entity": null
+                }
+            ],
+            "timestamp": "2026-10-03 23:41:31"
+        },
+        {
+            "model": "sentiment",
+            "input": "I love this product, it works perfectly and the quality is amazing",
+            "summary": "positive (98.7%)",
+            "label": "positive",
+            "raw_result": [
+                {
+                    "label": "positive",
+                    "score": 0.9871020913124084
+                },
+                {
+                    "label": "neutral",
+                    "score": 0.007637370377779007
+                },
+                {
+                    "label": "negative",
+                    "score": 0.00526053924113512
+                }
+            ],
+            "timestamp": "2026-10-03 23:42:11"
+        },
+        {
+            "model": "abuse",
+            "input": "You are such an idiot, nobody wants to listen to you",
+            "summary": "toxic (98.5%)",
+            "label": "toxic",
+            "raw_result": [
+                {
+                    "label": "toxic",
+                    "score": 0.9845176339149475
+                },
+                {
+                    "label": "insult",
+                    "score": 0.9431375861167908
+                },
+                {
+                    "label": "obscene",
+                    "score": 0.6184015274047852
+                },
+                {
+                    "label": "severe_toxic",
+                    "score": 0.028149373829364777
+                },
+                {
+                    "label": "identity_hate",
+                    "score": 0.010853643529117107
+                }
+            ],
+            "timestamp": "2026-10-03 23:42:49"
+        },
+        {
+            "model": "ner",
+            "input": "india and america",
+            "summary": "india (LOC), america (LOC)",
+            "label": null,
+            "raw_result": [
+                {
+                    "end": 5,
+                    "score": 0.99837506,
+                    "start": 0,
+                    "word": "india",
+                    "entity_group": "LOC",
+                    "entity": null
+                },
+                {
+                    "end": 17,
+                    "score": 0.9979746,
+                    "start": 10,
+                    "word": "america",
+                    "entity_group": "LOC",
+                    "entity": null
+                }
+            ],
+            "timestamp": "2026-10-03 23:45:31"
+        },
+        {
+            "model": "sentiment",
+            "input": "i am crying",
+            "summary": "negative (42.3%)",
+            "label": "negative",
+            "raw_result": [
+                {
+                    "label": "negative",
+                    "score": 0.4226253628730774
+                },
+                {
+                    "label": "neutral",
+                    "score": 0.41146519780158997
+                },
+                {
+                    "label": "positive",
+                    "score": 0.16590946912765503
+                }
+            ],
+            "timestamp": "2026-10-03 23:45:46"
+        },
+        {
+            "model": "abuse",
+            "input": "fuck you",
+            "summary": "toxic (99.8%)",
+            "label": "toxic",
+            "raw_result": [
+                {
+                    "label": "toxic",
+                    "score": 0.9977558255195618
+                },
+                {
+                    "label": "obscene",
+                    "score": 0.9929531216621399
+                },
+                {
+                    "label": "insult",
+                    "score": 0.9531658887863159
+                },
+                {
+                    "label": "severe_toxic",
+                    "score": 0.45780038833618164
+                },
+                {
+                    "label": "identity_hate",
+                    "score": 0.015627942979335785
+                }
+            ],
+            "timestamp": "2026-10-03 23:46:08"
+        }
+    ]
+}

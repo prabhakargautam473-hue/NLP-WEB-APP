@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>profile | NLP Dashboard</title>
+    <style>
+        /* Cinematic background */
+        body {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f3463, #0284c7);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Navbar Header */
+        .dashboard-header {
+            width: 100%;
+            padding: 20px 40px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .dashboard-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            background: linear-gradient(to right, #38bdf8, #bae6fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logout-btn {
+            color: #ef4444;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 6px 14px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Main Container */
+        .dashboard-container {
+            max-width: 1000px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .welcome-banner {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-banner p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Tools Grid (The options) */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tools-grid li {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tools-grid li:hover {
+            border-color: #38bdf8;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+        }
+
+        .tools-grid li a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: block;
+            text-transform: capitalize;
+        }
+
+        .tools-grid li a::after {
+            content: " →";
+            color: #38bdf8;
+            transition: margin-left 0.3s ease;
+        }
+
+        .tools-grid li:hover a::after {
+            margin-left: 8px;
+        }
+
+        .tool-desc {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        /* AI Features Extra Section (Bhara-bhara look ke liye) */
+        .ai-stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .ai-stat-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .ai-stat-card h3 {
+            margin: 0 0 5px 0;
+            color: #38bdf8;
+            font-size: 1.8rem;
+        }
+
+        .ai-stat-card p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-header">
+        <h2>NLP Workspace</h2>
+        <a href="/login" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="dashboard-container">
+
+        <div class="welcome-banner">
+            <p>what would you like to do:</p>
+
+            <ul class="tools-grid">
+                <li>
+                    <a href="/ner">NER</a>
+                    <p class="tool-desc">Extract named entities like persons, locations, and organizations.</p>
+                </li>
+                <li>
+                    <a href="/sr">sentiment analysis</a>
+                    <p class="tool-desc">Analyze emotional tone and polarity of text data instantly.</p>
+                </li>
+                <li>
+                    <a href="/ad">abuse detection</a>
+                    <p class="tool-desc">Filter toxicity, hate speech, and inappropriate content safely.</p>
+
+                </li>
+                <li>
+                <a href="/history">My History</a>
+                 <p class="tool-desc">Filter toxicity, hate speech, and inappropriate content safely.</p>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- Extra AI elements taaki page bhara-bhara aur professional lage -->
+        <div class="ai-stats-section">
+            <div class="ai-stat-card">
+                <h3>Active</h3>
+                <p>NLP Models Status</p>
+            </div>
+            <div class="ai-stat-card">
+                <h3>v2.4</h3>
+                <p>AI Engine Version</p>
+            </div>
+            <div class="ai-stat-card">
+                <h3>Secure</h3>
+                <p>Encrypted Pipeline</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

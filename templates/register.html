@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | NLP Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f3463, #0284c7);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        a { text-decoration: none; transition: all 0.3s ease; }
+
+        /* ---------- Top bar ---------- */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .topbar .home-link { color: #94a3b8; font-size: 0.9rem; }
+        .topbar .home-link:hover { color: #38bdf8; }
+
+        /* ---------- Main split ---------- */
+        .split {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            max-width: 1150px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 30px 40px;
+        }
+
+        /* ---------- Left side ---------- */
+        .left h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .left > p { color: #cbd5e1; max-width: 480px; margin-bottom: 26px; }
+
+        /* mock analysis window (picture) */
+        .scene {
+            position: relative;
+            max-width: 470px;
+            padding-top: 18px;
+        }
+        .window {
+            background: rgba(30, 41, 59, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            animation: floaty 7s ease-in-out infinite;
+        }
+        .win-bar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid #334155;
+        }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot.r { background: #f87171; }
+        .dot.y { background: #fbbf24; }
+        .dot.g { background: #34d399; }
+        .win-title { margin-left: 10px; color: #94a3b8; font-size: 0.8rem; }
+
+        .win-body { padding: 18px; display: grid; gap: 14px; }
+        .row {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .row-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 0.78rem;
+            margin-bottom: 8px;
+        }
+        .row-head i { color: #38bdf8; }
+        .row-text { font-size: 0.95rem; line-height: 1.8; }
+
+        .ent { padding: 2px 8px; border-radius: 6px; font-weight: 500; }
+        .ent small { font-size: 0.65rem; margin-left: 4px; opacity: 0.85; }
+        .ent.per { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+        .ent.loc { background: rgba(46, 158, 107, 0.22); color: #6ee7b7; }
+
+        .res { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+        .badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge.pos { background: rgba(46, 158, 107, 0.2); color: #6ee7b7; }
+        .badge.safe { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+        .bar { flex: 1; height: 7px; background: #334155; border-radius: 999px; overflow: hidden; }
+        .bar span { display: block; height: 100%; border-radius: 999px; }
+
+        .float-badge {
+            position: absolute;
+            top: -4px; right: -10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid #34d399;
+            color: #6ee7b7;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            animation: floaty 5s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .perks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px;
+        }
+        .perks span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+        .perks i { color: #38bdf8; }
+
+        /* ---------- Right side (form card) ---------- */
+        .card {
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 38px 36px;
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(16px);
+            border: 1px solid #334155;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .card h2 {
+            font-size: 1.7rem;
+            text-align: center;
+            margin-bottom: 6px;
+            background: linear-gradient(to right, #38bdf8, #bae6fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card .sub { text-align: center; color: #94a3b8; font-size: 0.92rem; margin-bottom: 24px; }
+
+        .alert {
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+            font-size: 0.9rem;
+        }
+
+        label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 7px;
+        }
+        .field { position: relative; margin-bottom: 18px; }
+        .field i {
+            position: absolute;
+            left: 14px; top: 41px;
+            color: #64748b;
+        }
+        .field input {
+            width: 100%;
+            padding: 13px 14px 13px 40px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #f8fafc;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .field input::placeholder { color: #64748b; }
+        .field input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .btn-signin {
+            width: 100%;
+            padding: 13px;
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn-signin:hover { background: #0369a1; }
+
+        .alt {
+            text-align: center;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 0.92rem;
+        }
+        .alt a { color: #38bdf8; font-weight: 600; }
+        .alt a:hover { text-decoration: underline; }
+
+        /* ---------- Bottom bar ---------- */
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px 40px;
+            border-top: 1px solid rgba(51, 65, 85, 0.7);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+        .badges span {
+            display: flex; align-items: center; gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            color: #cbd5e1;
+        }
+        .badges i { color: #38bdf8; }
+        .bottom a { color: #94a3b8; }
+        .bottom a:hover { color: #38bdf8; }
+
+        /* ---------- Mobile ---------- */
+        @media (max-width: 860px) {
+            .split { grid-template-columns: 1fr; padding: 10px 20px 30px; }
+            .scene, .perks { display: none; }
+            .left { text-align: center; }
+            .left h1 { font-size: 1.7rem; }
+            .left > p { margin: 0 auto 10px; }
+            .topbar, .bottom { padding-left: 20px; padding-right: 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body, .window, .float-badge { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="/" class="logo"><i class="fa-solid fa-brain"></i> NLP Studio</a>
+        <a href="/" class="home-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </header>
+
+    <main class="split">
+
+        <!-- Left: heading + mock analysis window -->
+        <section class="left">
+            <h1>Create Your Free Account and Start Analyzing Text</h1>
+            <p>Ek minute mein register karo aur teeno AI models use karna shuru karo.</p>
+
+            <div class="scene">
+                <div class="float-badge"><i class="fa-solid fa-circle-check"></i> Account created</div>
+
+                <div class="window">
+                    <div class="win-bar">
+                        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                        <span class="win-title">NLP Studio - Results</span>
+                    </div>
+                    <div class="win-body">
+                        <div class="row">
+                            <div class="row-head"><i class="fa-solid fa-tags"></i> Named Entity Recognition</div>
+                            <div class="row-text">
+                                <span class="ent per">Elon Musk<small>PER</small></span> visited
+                                <span class="ent loc">Delhi<small>LOC</small></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="row-head"><i class="fa-solid fa-face-smile"></i> Sentiment Analysis</div>
+                            <div class="res">
+                                <span class="badge pos">Positive</span>
+                                <div class="bar"><span style="width: 94%; background:#2e9e6b;"></span></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="row-head"><i class="fa-solid fa-shield-halved"></i> Abuse Detection</div>
+                            <div class="res">
+                                <span class="badge safe">Safe</span>
+                                <div class="bar"><span style="width: 4%; background:#d9534f;"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="perks">
+                <span><i class="fa-solid fa-check"></i> 3 AI models</span>
+                <span><i class="fa-solid fa-check"></i> Personal history</span>
+                <span><i class="fa-solid fa-check"></i> Free to use</span>
+            </div>
+        </section>
+
+        <!-- Right: Register form -->
+        <section class="card">
+            <h2>Create Account</h2>
+            <p class="sub">Apni details bharo aur shuru karo.</p>
+
+            {% if message %}
+            <div class="alert">{{ message }}</div>
+            {% endif %}
+
+            <form action="/perform_registration" method="post">
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="name" name="user_ka_name" placeholder="Your name" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" name="user_ka_email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" name="user_ka_password" placeholder="Create a password" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="btn-signin">Register</button>
+            </form>
+
+            <p class="alt">Pehle se account hai? <a href="/login">Sign In karo</a></p>
+        </section>
+
+    </main>
+
+    <footer class="bottom">
+        <div class="badges">
+            <span><i class="fa-solid fa-lock"></i> Secure login</span>
+            <span><i class="fa-solid fa-bolt"></i> Powered by Hugging Face</span>
+        </div>
+        <div>
+            Need help? <a href="/">Go to Home</a>
+            &nbsp;|&nbsp; &copy; 2026 NLP Studio
+        </div>
+    </footer>
+
+</body>
+</html>

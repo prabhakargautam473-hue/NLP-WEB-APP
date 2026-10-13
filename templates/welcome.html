@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Studio - Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f3463, #0284c7);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            color: #f8fafc;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        a { text-decoration: none; transition: all 0.3s ease; }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links { display: flex; gap: 12px; align-items: center; }
+        .nav-text { color: #cbd5e1; font-size: 0.9rem; }
+
+        .btn-outline {
+            padding: 6px 16px;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .btn-outline:hover { background-color: rgba(56, 189, 248, 0.1); }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #0284c7;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .btn-primary:hover { background-color: #0369a1; }
+
+        /* ---------- 1. Model showcase (picture) ---------- */
+        .showcase {
+            padding: 110px 30px 20px;
+            position: relative;
+        }
+        .showcase::before {
+            content: "";
+            position: absolute;
+            top: 60px; left: 50%;
+            transform: translateX(-50%);
+            width: 700px; height: 380px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+            pointer-events: none;
+        }
+        .showcase-label {
+            position: relative;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        .showcase-label i { color: #fbbf24; margin-right: 6px; }
+
+        .model-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        .model-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            animation: floaty 6s ease-in-out infinite;
+        }
+        .model-card:nth-child(1) { margin-top: 30px; animation-delay: 0s; }
+        .model-card:nth-child(2) { margin-top: 0;    animation-delay: 1.5s; }
+        .model-card:nth-child(3) { margin-top: 30px; animation-delay: 3s; }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .mc-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .mc-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .mc-task { color: #94a3b8; font-size: 0.8rem; }
+        .model-card h4 {
+            font-size: 1rem;
+            color: #f8fafc;
+            margin-bottom: 6px;
+            word-break: break-all;
+        }
+        .model-card p { color: #94a3b8; font-size: 0.88rem; margin-bottom: 14px; }
+        .mc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .mc-tags span {
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .family-chips {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .family-chips span {
+            padding: 6px 16px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.6);
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+
+        /* ---------- 2. Hero text ---------- */
+        .hero {
+            padding: 60px 30px 60px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 850px;
+            margin: 0 auto 20px;
+            background: linear-gradient(to right, #ffffff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 680px;
+            margin: 0 auto 35px;
+        }
+        .hero-buttons { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+
+        /* ---------- Stats ---------- */
+        .stats-section {
+            max-width: 900px;
+            margin: 20px auto 60px;
+            padding: 30px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-item h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #bae6fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-item p { color: #94a3b8; font-size: 0.95rem; font-weight: 500; }
+
+        /* ---------- Shared section styles ---------- */
+        .section { padding: 70px 30px; }
+        .section.dark { background-color: rgba(15, 23, 42, 0.85); }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: #e2e8f0;
+        }
+        .section-sub {
+            text-align: center;
+            color: #94a3b8;
+            max-width: 620px;
+            margin: 0 auto 45px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ---------- Features ---------- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            color: inherit;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.25);
+        }
+        .icon-box {
+            width: 56px; height: 56px;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; color: #f8fafc; }
+        .feature-card p { color: #94a3b8; margin-bottom: 22px; font-size: 0.93rem; flex-grow: 1; }
+        .card-link { color: #38bdf8; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .feature-card:hover .card-link { gap: 12px; }
+
+        /* ---------- How it works ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .step {
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .step-num {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: #0284c7;
+            color: #fff;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px;
+        }
+        .step h3 { margin-bottom: 8px; font-size: 1.1rem; }
+        .step p { color: #94a3b8; font-size: 0.93rem; }
+
+        /* ---------- Example output ---------- */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .demo-box {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 26px;
+        }
+        .demo-box h3 { font-size: 1rem; color: #cbd5e1; margin-bottom: 14px; font-weight: 500; }
+        .demo-text {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+        .ent {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .ent small { font-size: 0.68rem; margin-left: 4px; opacity: 0.85; }
+        .ent.per { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+        .ent.loc { background: rgba(46, 158, 107, 0.22); color: #6ee7b7; }
+        .ent.org { background: rgba(251, 191, 36, 0.2); color: #fcd34d; }
+
+        .result-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+        .badge {
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge.pos { background: rgba(46, 158, 107, 0.2); color: #6ee7b7; }
+        .badge.safe { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+        .bar {
+            flex: 1;
+            min-width: 120px;
+            height: 8px;
+            background: #334155;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .bar span { display: block; height: 100%; background: #2e9e6b; border-radius: 999px; }
+        .demo-note { text-align: center; color: #64748b; font-size: 0.82rem; margin-top: 18px; }
+
+        /* ---------- Use cases ---------- */
+        .use-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .use-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .use-card i { color: #38bdf8; font-size: 1.3rem; margin-bottom: 12px; }
+        .use-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+        .use-card p { color: #94a3b8; font-size: 0.9rem; }
+
+        /* ---------- Tech stack ---------- */
+        .tech-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .tech-row span {
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            font-weight: 500;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .tech-row i { color: #38bdf8; }
+
+        /* ---------- FAQ ---------- */
+        .faq { max-width: 750px; margin: 0 auto; }
+        .faq details {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+        }
+        .faq summary { cursor: pointer; font-weight: 600; color: #e2e8f0; }
+        .faq details p { margin-top: 10px; color: #94a3b8; font-size: 0.93rem; }
+
+        /* ---------- Final CTA ---------- */
+        .cta {
+            max-width: 900px;
+            margin: 20px auto 70px;
+            padding: 50px 30px;
+            text-align: center;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+        .cta h2 { font-size: 1.9rem; margin-bottom: 10px; }
+        .cta p { color: #94a3b8; margin-bottom: 26px; }
+
+        /* ---------- Footer ---------- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #1e293b;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        footer a { color: #94a3b8; margin: 0 10px; }
+        footer a:hover { color: #38bdf8; }
+        footer .foot-links { margin-bottom: 10px; }
+
+        /* ---------- Mobile ---------- */
+        @media (max-width: 768px) {
+            .model-row { grid-template-columns: 1fr; }
+            .model-card:nth-child(n) { margin-top: 0; }
+            .hero h1 { font-size: 2.1rem; }
+            .showcase { padding-top: 100px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body, .model-card { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            <i class="fa-solid fa-brain"></i>
+            NLP Studio
+        </a>
+        <div class="nav-links">
+            {% if session.get('email') %}
+                <a href="/profile" class="btn-outline">Dashboard</a>
+                <a href="/logout" class="btn-outline">Logout</a>
+            {% else %}
+                <a href="/login" class="btn-outline">Login</a>
+                <a href="/register" class="btn-outline">Register</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- 1. PICTURE: model cards (Hugging Face style) -->
+    <section class="showcase">
+        <p class="showcase-label"><i class="fa-solid fa-bolt"></i> Powered by pre-trained transformer models from Hugging Face</p>
+
+        <div class="model-row">
+            <!-- Model names ko apne asli models ke naam se badal sakte ho -->
+            <div class="model-card">
+                <div class="mc-top">
+                    <div class="mc-icon"><i class="fa-solid fa-tags"></i></div>
+                    <span class="mc-task">Token Classification</span>
+                </div>
+                <h4>dslim/bert-base-NER</h4>
+                <p>Finds people, places and organisations inside text.</p>
+                <div class="mc-tags"><span>Transformers</span><span>BERT</span><span>NER</span></div>
+            </div>
+
+            <div class="model-card">
+                <div class="mc-top">
+                    <div class="mc-icon"><i class="fa-solid fa-face-smile"></i></div>
+                    <span class="mc-task">Text Classification</span>
+                </div>
+                <h4>cardiffnlp/twitter-roberta-base-sentiment-latest</h4>
+                <p>Reads the tone of a sentence: positive, neutral or negative.</p>
+                <div class="mc-tags"><span>Transformers</span><span>RoBERTa</span><span>Sentiment</span></div>
+            </div>
+
+            <div class="model-card">
+                <div class="mc-top">
+                    <div class="mc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span class="mc-task">Text Classification</span>
+                </div>
+                <h4>unitary/toxic-bert</h4>
+                <p>Flags toxic, abusive or offensive language.</p>
+                <div class="mc-tags"><span>Transformers</span><span>BERT</span><span>Toxicity</span></div>
+            </div>
+        </div>
+
+        <div class="family-chips">
+            <span>BERT</span>
+            <span>RoBERTa</span>
+            <span>DistilBERT</span>
+            <span>Transformers</span>
+            <span>Hugging Face API</span>
+        </div>
+    </section>
+
+    <!-- 2. Unlock Insights -->
+    <section class="hero">
+        <h1>Unlock Insights from Text Instantly with Advanced AI</h1>
+        <p>Your all-in-one toolkit for Named Entity Recognition, Sentiment Analysis, and Abuse Detection.</p>
+        <div class="hero-buttons">
+            {% if session.get('email') %}
+                <a href="/profile" class="btn-primary">Go to Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+            {% else %}
+                <a href="/login" class="btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+            {% endif %}
+            <a href="#features" class="btn-outline" style="padding:12px 28px;">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Stats (asli baatein, jo tum recruiter ko confidently bata sako) -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item"><h2>3</h2><p>AI Models in one place</p></div>
+            <div class="stat-item"><h2>Live</h2><p>Results in seconds</p></div>
+            <div class="stat-item"><h2>Saved</h2><p>Personal history and charts</p></div>
+            <div class="stat-item"><h2>Secure</h2><p>Login for every user</p></div>
+        </div>
+    </section>
+
+    <!-- 3. Features (Learn More) -->
+    <section id="features" class="section dark">
+        <div class="container">
+            <h2 class="section-title">Explore Our Core Features</h2>
+            <p class="section-sub">Pick a tool, paste your text and get the result. Login ke baad har tool aur history aapke saath rehti hai.</p>
+
+            <div class="cards-grid">
+                <a href="/ner" class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-tags"></i></div>
+                    <h3>Named Entity Recognition</h3>
+                    <p>Automatically extract key entities like Persons, Organizations and Locations from any piece of text.</p>
+                    <span class="card-link">Try NER Tool <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="/sr" class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-face-smile"></i></div>
+                    <h3>Sentiment Analysis</h3>
+                    <p>Determine the emotional tone behind a text. Instantly classify inputs as Positive, Negative or Neutral.</p>
+                    <span class="card-link">Try Sentiment Tool <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="/ad" class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Abuse Detection</h3>
+                    <p>Keep platforms safe by detecting toxic, offensive or harmful content automatically.</p>
+                    <span class="card-link">Try Abuse Tool <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="/history" class="feature-card">
+                    <div class="icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <h3>History Dashboard</h3>
+                    <p>See every text you analyzed, with charts that show how each model was used.</p>
+                    <span class="card-link">View My History <i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. How it works -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">Teen simple steps, koi setup nahi.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>Register and log in</h3>
+                    <p>Create your free account once. Your workspace and history stay linked to your login.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>Choose a model</h3>
+                    <p>Pick Named Entity Recognition, Sentiment Analysis or Abuse Detection from your dashboard.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>Paste text, get results</h3>
+                    <p>Get the result instantly and find it later in your history dashboard with charts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Example output -->
+    <section class="section dark">
+        <div class="container">
+            <h2 class="section-title">See It in Action</h2>
+            <p class="section-sub">Ek example ki tarah dikhta hai ki models text se kya nikalte hain.</p>
+
+            <div class="demo-grid">
+                <div class="demo-box">
+                    <h3>Named Entity Recognition</h3>
+                    <div class="demo-text">
+                        <span class="ent per">Sundar Pichai<small>PER</small></span> announced a new
+                        <span class="ent org">Google<small>ORG</small></span> office in
+                        <span class="ent loc">Hyderabad<small>LOC</small></span> on Monday.
+                    </div>
+                </div>
+
+                <div class="demo-box">
+                    <h3>Sentiment Analysis</h3>
+                    <div class="demo-text">"I love this product, it works perfectly and the quality is amazing."</div>
+                    <div class="result-row">
+                        <span class="badge pos">Positive</span>
+                        <div class="bar"><span style="width: 96%;"></span></div>
+                    </div>
+                </div>
+
+                <div class="demo-box">
+                    <h3>Abuse Detection</h3>
+                    <div class="demo-text">"Thank you so much for your help, I really appreciate it."</div>
+                    <div class="result-row">
+                        <span class="badge safe">Safe</span>
+                        <div class="bar"><span style="width: 3%; background:#d9534f;"></span></div>
+                    </div>
+                </div>
+            </div>
+            <p class="demo-note">Example output for illustration. Actual results depend on the model and your text.</p>
+        </div>
+    </section>
+
+    <!-- 6. Use cases -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Where You Can Use It</h2>
+            <p class="section-sub">Real-world kaam jahan ye tools seedha kaam aate hain.</p>
+
+            <div class="use-grid">
+                <div class="use-card">
+                    <i class="fa-solid fa-comments"></i>
+                    <h3>Customer feedback</h3>
+                    <p>Find out if reviews and survey answers are happy or unhappy.</p>
+                </div>
+                <div class="use-card">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h3>Content moderation</h3>
+                    <p>Filter abusive comments before they reach your community.</p>
+                </div>
+                <div class="use-card">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <h3>News and documents</h3>
+                    <p>Pull out names, companies and places from long articles.</p>
+                </div>
+                <div class="use-card">
+                    <i class="fa-brands fa-twitter"></i>
+                    <h3>Social media</h3>
+                    <p>Track how people feel about a topic or a brand.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Tech stack -->
+    <section class="section dark">
+        <div class="container">
+            <h2 class="section-title">Built With</h2>
+            <p class="section-sub">Poora project Python aur open tools par bana hai.</p>
+
+            <div class="tech-row">
+                <span><i class="fa-brands fa-python"></i> Python</span>
+                <span><i class="fa-solid fa-flask"></i> Flask</span>
+                <span><i class="fa-solid fa-face-smile-beam"></i> Hugging Face API</span>
+                <span><i class="fa-brands fa-html5"></i> HTML</span>
+                <span><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                <span><i class="fa-solid fa-database"></i> JSON storage</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-sub">Sabse common sawal.</p>
+
+            <div class="faq">
+                <details>
+                    <summary>Do I need an account?</summary>
+                    <p>Yes. Register once and log in to use the models and to keep your personal history.</p>
+                </details>
+                <details>
+                    <summary>Who can see my history?</summary>
+                    <p>Only you. Every result is saved against your own login, so each user sees just their own history.</p>
+                </details>
+                <details>
+                    <summary>Which models does it use?</summary>
+                    <p>Pre-trained transformer models from Hugging Face, accessed through their API.</p>
+                </details>
+                <details>
+                    <summary>What kind of text can I analyze?</summary>
+                    <p>Short to medium English text works best, like a sentence, a review or a paragraph.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Final call to action -->
+    <section class="cta">
+        <h2>Ready to analyze your first text?</h2>
+        <p>Create your account in a minute and try all three models.</p>
+        {% if session.get('email') %}
+            <a href="/profile" class="btn-primary">Open Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+        {% else %}
+            <a href="/register" class="btn-primary">Create Free Account <i class="fa-solid fa-arrow-right"></i></a>
+        {% endif %}
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="foot-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+        <p>&copy; 2026 NLP Studio. Built with Flask &amp; AI APIs.</p>
+    </footer>
+
+</body>
+</html>
