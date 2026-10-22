@@ -9,7 +9,7 @@ def ner(text):
 
     client = InferenceClient(
         provider="hf-inference",
-        api_key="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"
+        api_key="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"
     )
 
     result = client.token_classification(text,
@@ -19,7 +19,7 @@ def ner(text):
 def sr(text):
     client = InferenceClient(
         provider="hf-inference",
-        api_key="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"
+        api_key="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"
     )
     result = client.text_classification(
 
@@ -29,7 +29,7 @@ def sr(text):
 def ad(text):
     client = InferenceClient(
         provider="hf-inference",
-        api_key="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"
+        api_key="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"
     )
     result = client.text_classification(
 
