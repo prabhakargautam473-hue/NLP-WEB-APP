@@ -1,43 +1,30 @@
 
 
-from huggingface_hub import InferenceClient
+from google import genai
 
-
+# Teri di hui Google Gemini API key yahan set hai
+client = genai.Client(api_key="AQ.Ab8RN6IhV9G7_4UjXEzx9PvAclG6mzdXavBjr_XJaMbJP3QLrA")
 
 def ner(text):
-
-
-    client = InferenceClient(
-        provider="hf-inference",
-        api_key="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"
+    prompt = f"Extract named entities (NER) from this text and return the entities clearly: {text}"
+    response = client.models.generate_content(
+        model='gemini-2.5-flash',
+        contents=prompt,
     )
+    return response.text
 
-    result = client.token_classification(text,
-        model="dslim/bert-base-NER-uncased",
-    )
-    return result
 def sr(text):
-    client = InferenceClient(
-        provider="hf-inference",
-        api_key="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"
+    prompt = f"Analyze the sentiment of this text (Positive, Negative, or Neutral): {text}"
+    response = client.models.generate_content(
+        model='gemini-2.5-flash',
+        contents=prompt,
     )
-    result = client.text_classification(
+    return response.text
 
-        model="cardiffnlp/twitter-roberta-base-sentiment-latest",
-    text=text)
-    return result
 def ad(text):
-    client = InferenceClient(
-        provider="hf-inference",
-        api_key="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"
+    prompt = f"Check if this text contains any toxic, abusive, or harmful content. Answer briefly: {text}"
+    response = client.models.generate_content(
+        model='gemini-2.5-flash',
+        contents=prompt,
     )
-    result = client.text_classification(
-
-        model="unitary/toxic-bert",
-        text=text)
-    return result
-
-
-
-
-
+    return response.text
