@@ -3,7 +3,7 @@ import time
 from google import genai
 
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-client = genai.Client(api_key=API_KEY) if API_KEY else None
+client = genai.Client(api_key="AQ.Ab8RN6IhV9G7_4UjXEzx9PvAclG6mzdXavBjr_XJaMbJP3QLrA") if API_KEY else None
 
 # Pehla model fail ho to agla try hoga
 MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
