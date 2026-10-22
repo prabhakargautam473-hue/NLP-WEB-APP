@@ -1,3 +1,4 @@
+import os
 import json
 import threading
 from datetime import datetime
@@ -10,7 +11,7 @@ import api
 dbo = Database()
 
 app = Flask(__name__)
-app.secret_key = "koi-bhi-lamba-random-text-daalo"
+app.secret_key = os.getenv("SECRET_KEY", "dev-only-key")
 
 HISTORY_FILE = "history.json"
 file_lock = threading.Lock()
@@ -18,8 +19,11 @@ file_lock = threading.Lock()
 
 # ---------- History helpers ----------
 def load_history():
-    with open(HISTORY_FILE, "r") as f:
-        return json.load(f)
+    try:
+        with open(HISTORY_FILE, "r") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
 
 def save_history(data):
@@ -51,18 +55,22 @@ def extract_label(response):
 
 
 def add_to_history(email, model_key, text, response):
-    with file_lock:
-        data = load_history()
-        data.setdefault(email, [])
-        data[email].append({
-            "model": model_key,
-            "input": text,
-            "summary": make_summary(model_key, response),
-            "label": extract_label(response) if model_key != "ner" else None,
-            "raw_result": response,
-            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        })
-        save_history(data)
+    try:
+        with file_lock:
+            data = load_history()
+            data.setdefault(email, [])
+            data[email].append({
+                "model": model_key,
+                "input": text,
+                "summary": make_summary(model_key, response),
+                "label": extract_label(response) if model_key != "ner" else None,
+                "raw_result": response,
+                "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            })
+            save_history(data)
+    except Exception as e:
+        # History save fail ho to bhi result user ko dikhna chahiye
+        print("HISTORY ERROR:", e)
 
 
 # ---------- Login protection ----------
@@ -127,6 +135,7 @@ def profile():
     return render_template("profile.html")
 
 
+# ----- NER -----
 @app.route("/ner")
 @login_required
 def ner():
@@ -136,13 +145,17 @@ def ner():
 @app.route('/perform_ner', methods=['POST'])
 @login_required
 def perform_ner():
-    text = request.form.get("ner_text")
+    text = (request.form.get("ner_text") or "").strip()
+    if not text:
+        return render_template("ner.html", error="Pehle kuch text daalo.")
     response = api.ner(text)
-    print(response)
+    if response is None:
+        return render_template("ner.html", error="Analysis nahi ho paya, thodi der baad try karo.")
     add_to_history(session["email"], "ner", text, response)
     return render_template("ner.html", response=response)
 
 
+# ----- Sentiment -----
 @app.route('/sr')
 @login_required
 def sa():
@@ -152,13 +165,17 @@ def sa():
 @app.route('/perform_sr', methods=['POST'])
 @login_required
 def perform_sr():
-    text = request.form.get("sentiment_text")
+    text = (request.form.get("sentiment_text") or "").strip()
+    if not text:
+        return render_template("sr.html", error="Pehle kuch text daalo.")
     response = api.sr(text)
-    print(response)
+    if response is None:
+        return render_template("sr.html", error="Analysis nahi ho paya, thodi der baad try karo.")
     add_to_history(session["email"], "sentiment", text, response)
     return render_template("sr.html", response=response)
 
 
+# ----- Abuse detection -----
 @app.route('/ad')
 @login_required
 def ad():
@@ -168,13 +185,17 @@ def ad():
 @app.route("/perform_ad", methods=['POST'])
 @login_required
 def perform_ad():
-    text = request.form.get("abusive_text")
+    text = (request.form.get("abusive_text") or "").strip()
+    if not text:
+        return render_template("ad.html", error="Pehle kuch text daalo.")
     response = api.ad(text)
-    print(response)
+    if response is None:
+        return render_template("ad.html", error="Analysis nahi ho paya, thodi der baad try karo.")
     add_to_history(session["email"], "abuse", text, response)
     return render_template("ad.html", response=response)
 
 
+# ----- History dashboard -----
 @app.route("/history")
 @login_required
 def history_dasbord():

@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Sentiment Analysis | NLP Workspace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Named Entity Recognition | NLP Workspace</title>
     <style>
         body {
             background: linear-gradient(-45deg, #0f172a, #1e293b, #0f3463, #0284c7);
@@ -102,6 +103,53 @@
             border-radius: 12px;
         }
 
+        .entity-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .entity-row:last-child {
+            border-bottom: none;
+        }
+
+        .entity-word {
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .entity-type {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid #0284c7;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .entity-score {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-left: 10px;
+        }
+
+        .no-entity {
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .error-box {
+            margin-top: 20px;
+            padding: 12px 16px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            border-radius: 8px;
+            color: #fca5a5;
+        }
+
         .back-link {
             display: inline-block;
             margin-top: 20px;
@@ -118,21 +166,35 @@
 <body>
 
     <div class="tool-container">
-        <h2>Sentiment Analysis</h2>
+        <h2>Named Entity Recognition</h2>
 
         <form action="/perform_ner" method="post">
-            <label>type your text here</label>
-            <textarea name="ner_text" placeholder="Enter text for sentiment polarity..." required></textarea>
-            <input type="submit" value="perform ner">
+            <label>Type your text here</label>
+            <textarea name="ner_text" placeholder="Enter text to find people, places and organisations..." required></textarea>
+            <input type="submit" value="Perform NER">
         </form>
 
-        {%if response:%}
-        {%for i in response:%}
-        <p> {{i.word + "===>"+i.entity_group}}</p>
-        {%endfor%}
-        {%endif%}
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
 
-
+        {% if response is defined and response is not none %}
+        <div class="result-box">
+            {% if response %}
+                {% for i in response %}
+                <div class="entity-row">
+                    <span class="entity-word">{{ i.word }}</span>
+                    <span>
+                        <span class="entity-type">{{ i.entity_group }}</span>
+                        <span class="entity-score">{{ (i.score * 100) | round(0) | int }}%</span>
+                    </span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="no-entity">Koi entity nahi mili.</p>
+            {% endif %}
+        </div>
+        {% endif %}
 
         <a href="/profile" class="back-link">← Back to Dashboard</a>
     </div>
