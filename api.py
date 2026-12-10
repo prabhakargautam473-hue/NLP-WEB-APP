@@ -116,6 +116,3 @@ def ad(text):
 
     label = "toxic" if str(data.get("label", "")).lower() == "toxic" else "safe"
     return [{"label": label, "score": _score(data.get("score", 0.9))}]
-        return None
-    label = "toxic" if str(data.get("label", "")).lower() == "toxic" else "safe"
-    return [{"label": label, "score": _score(data.get("score", 0.9))}]
